@@ -33,6 +33,9 @@ public class TypeCoercion {
     }
 
     public static String toString(Object value) {
+        // TODO: type coercion needs a full rework
+        if (value instanceof PlayerChatMessage message) return message.signedContent();
+
         if (value instanceof String string) return string;
         if (value instanceof Number number) return String.valueOf(number);
         return value.toString();

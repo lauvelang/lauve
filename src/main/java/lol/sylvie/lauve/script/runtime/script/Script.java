@@ -31,7 +31,7 @@ public class Script {
 
     private final HashSet<Listener<?>> eventListeners = new HashSet<>();
 
-    public void load() {
+    public void loadFromDisk() {
         JsonObject root;
         try (FileReader reader = new FileReader(this.file)) {
             root = Constants.GSON.fromJson(reader, JsonObject.class);
@@ -40,6 +40,7 @@ public class Script {
         }
 
         // Operation nodes
+        operationNodes.clear();
         JsonObject operations = root.getAsJsonObject("operations");
         for (String operationRid : operations.keySet()) {
             Node operationNode = operationNodes.get(operationRid);
