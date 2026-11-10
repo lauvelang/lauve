@@ -3,6 +3,7 @@ package lol.sylvie.lauve.script.operation;
 import lol.sylvie.lauve.script.runtime.interpreter.Context;
 import lol.sylvie.lauve.script.runtime.script.Argument;
 import lol.sylvie.lauve.script.runtime.script.Node;
+import lol.sylvie.lauve.script.types.TypeCoercion;
 import lol.sylvie.lauve.util.*;
 import lombok.Getter;
 

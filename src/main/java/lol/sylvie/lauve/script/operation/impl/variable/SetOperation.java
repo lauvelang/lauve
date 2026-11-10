@@ -7,7 +7,7 @@ import lol.sylvie.lauve.script.runtime.interpreter.Context;
 import lol.sylvie.lauve.script.runtime.script.Argument;
 import lol.sylvie.lauve.script.runtime.script.Node;
 import lol.sylvie.lauve.util.Reflection;
-import lol.sylvie.lauve.util.TypeCoercion;
+import lol.sylvie.lauve.script.types.TypeCoercion;
 
 import java.lang.reflect.Field;
 import java.util.Map;

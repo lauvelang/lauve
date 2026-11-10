@@ -1,12 +1,8 @@
-package lol.sylvie.lauve.util;
+package lol.sylvie.lauve.script.types;
 
-import net.minecraft.network.chat.PlayerChatMessage;
+import lol.sylvie.lauve.Lauve;
 
 import java.lang.reflect.Field;
-import java.util.HashMap;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
-import java.util.function.Function;
 
 public class TypeCoercion {
     // Getters
@@ -29,15 +25,25 @@ public class TypeCoercion {
         if (value instanceof Number number) return number.doubleValue();
         if (value instanceof String string) return Double.parseDouble(string);
         if (value instanceof Boolean bool) return bool ? 1 : 0;
+
+        Double registered = CoercionRegistry.convert(value, Double.class);
+        if (registered != null) return registered;
+
         return 0d;
     }
 
-    public static String toString(Object value) {
-        // TODO: type coercion needs a full rework
-        if (value instanceof PlayerChatMessage message) return message.signedContent();
+    // FIXME: bad
+    public static int toInt(Object object) {
+        return (int) toNumber(object);
+    }
 
+    public static String toString(Object value) {
         if (value instanceof String string) return string;
         if (value instanceof Number number) return String.valueOf(number);
+
+        String registered = CoercionRegistry.convert(value, String.class);
+        if (registered != null) return registered;
+
         return value.toString();
     }
 
@@ -45,6 +51,10 @@ public class TypeCoercion {
         if (value instanceof Boolean bool) return bool;
         if (TypeCoercion.canBeNumber(value)) return TypeCoercion.toNumber(value) != 0;
         if (value instanceof String string) return Boolean.parseBoolean(string);
+
+        Boolean registered = CoercionRegistry.convert(value, Boolean.class);
+        if (registered != null) return registered;
+
         return value != null;
     }
 
@@ -54,13 +64,12 @@ public class TypeCoercion {
 
     // Setters
     public static void setField(Object object, Field field, Object value) throws IllegalAccessException {
-        if (field.getType().equals(PlayerChatMessage.class)) {
-            PlayerChatMessage previous = (PlayerChatMessage) field.get(object);
-            String text = toString(value);
-            field.set(object, PlayerChatMessage.system(text));
-            return;
+        try {
+            if (!CoercionRegistry.set(object, field, value))
+                field.set(object, value);
+        } catch (RuntimeException e) {
+            Lauve.LOGGER.error("Couldn't set field", e);
         }
 
-        field.set(object, value);
     }
 }
