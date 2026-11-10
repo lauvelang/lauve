@@ -13,6 +13,9 @@
         "ifelse": {
             "if": "if",
             "else": "else"
+        },
+        "repeat": {
+            "repeat": "repeat"
         }
     },
     "event": {
@@ -60,11 +63,28 @@
             }
         },
         "get": {
-            "get": "value of"
+            "get": "�"
         },
         "increment": {
             "increment": "increment",
             "by": "by"
+        },
+        "get_list": {
+            "get": "get item #",
+            "of": "of"
+        },
+        "set_list": {
+            "set": "set item #",
+            "of": "of",
+            "to": "to"
+        },
+        "append_list": {
+            "add": "add item",
+            "to": "to"
+        },
+        "set_global": {},
+        "size": {
+            "size": "size of"
         }
     },
     "math": {
@@ -111,6 +131,16 @@
         },
         "not": {
             "not": "not"
+        }
+    },
+    "world": {
+        "_name": "World",
+        "send_message": {
+            "send": "send message",
+            "to": "to"
+        },
+        "list_players": {
+            "players": "all players"
         }
     }
 }

@@ -37,6 +37,12 @@ public class ControlGroup extends BlockGroup {
 
         defineConditional(id("while"));
 
+        define(Definition.builder(id("repeat"))
+                .substacks(1)
+                .label("repeat")
+                .input("i", InputPart.Controller.NUMBER, "10")
+                .build());
+
         define(Definition.builder(id("load"))
                 .shape(NodeShape.START)
                 .label("label")

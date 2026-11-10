@@ -2,17 +2,15 @@ package lol.sylvie.lauve.script.operation;
 
 import lol.sylvie.lauve.events.LauveEvents;
 import lol.sylvie.lauve.script.operation.impl.condition.*;
-import lol.sylvie.lauve.script.operation.impl.control.IfElseOperation;
-import lol.sylvie.lauve.script.operation.impl.control.IfOperation;
-import lol.sylvie.lauve.script.operation.impl.control.LoadOperation;
-import lol.sylvie.lauve.script.operation.impl.control.WhileOperation;
+import lol.sylvie.lauve.script.operation.impl.control.*;
 import lol.sylvie.lauve.script.operation.impl.debug.LogOperation;
 import lol.sylvie.lauve.script.operation.impl.event.EventAccessOperation;
 import lol.sylvie.lauve.script.operation.impl.event.EventStartOperation;
 import lol.sylvie.lauve.script.operation.impl.math.*;
-import lol.sylvie.lauve.script.operation.impl.variable.GetOperation;
-import lol.sylvie.lauve.script.operation.impl.variable.IncrementOperation;
-import lol.sylvie.lauve.script.operation.impl.variable.SetOperation;
+import lol.sylvie.lauve.script.operation.impl.variable.*;
+import lol.sylvie.lauve.script.operation.impl.world.ListPlayersOperation;
+import lol.sylvie.lauve.script.operation.impl.world.SendMessageOperation;
+import lol.sylvie.lauve.script.operation.impl.world.TeleportOperation;
 import lol.sylvie.lauve.util.Id;
 
 import java.util.HashMap;
@@ -62,6 +60,11 @@ public class Operations {
         register(GetOperation::new);
         register(IncrementOperation::new);
 
+        register(SizeOperation::new);
+        register(AppendListOperation::new);
+        register(GetListOperation::new);
+        register(SetListOperation::new);
+
         // Event
         register(EventAccessOperation::new);
         LauveEvents.EVENTS.forEach((name, _) -> {
@@ -72,6 +75,12 @@ public class Operations {
         register(IfOperation::new);
         register(IfElseOperation::new);
         register(WhileOperation::new);
+        register(RepeatOperation::new);
         register(LoadOperation::new);
+
+        // World
+        register(ListPlayersOperation::new);
+        register(SendMessageOperation::new);
+        register(TeleportOperation::new);
     }
 }

@@ -30,7 +30,7 @@ function addEditorWidgetThing(id: Id, definition: Definition) {
 
                 label.appendChild(input);
 
-                let translated = TRANSLATIONS[id.namespace][id.path]?.[part.id];
+                let translated = TRANSLATIONS[id.namespace]?.[id.path]?.[part.id];
                 input.value = translated ?? "";
 
                 let button = document.createElement("button");

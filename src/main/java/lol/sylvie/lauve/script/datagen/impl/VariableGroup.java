@@ -26,6 +26,7 @@ public class VariableGroup extends BlockGroup {
 
     @Override
     public void init() {
+        // variable things
         define(setDefinition("set")
                 .build());
         define(setDefinition("set_global")
@@ -43,6 +44,50 @@ public class VariableGroup extends BlockGroup {
                 .input("key", InputPart.Controller.VARIABLE)
                 .label("by")
                 .input("amount", InputPart.Controller.NUMBER)
+                .build());
+
+        // list things
+        String listCategory = "list";
+        define(Definition.builder(id("append_list"))
+                .category(listCategory)
+                .label("add")
+                .input("value", InputPart.Controller.ANY)
+                .label("to")
+                .input("list", InputPart.Controller.VARIABLE)
+                .build());
+
+        define(Definition.builder(id("append_list"))
+                .category(listCategory)
+                .label("add")
+                .input("value", InputPart.Controller.ANY)
+                .label("to")
+                .input("list", InputPart.Controller.VARIABLE)
+                .build());
+
+        define(Definition.builder(id("set_list"))
+                .category(listCategory)
+                .label("set")
+                .input("index", InputPart.Controller.NUMBER)
+                .label("of")
+                .input("list", InputPart.Controller.VARIABLE)
+                .label("to")
+                .input("value", InputPart.Controller.ANY)
+                .build());
+
+        define(Definition.builder(id("get_list"))
+                .category(listCategory)
+                .shape(NodeShape.INPUT)
+                .label("get")
+                .input("index", InputPart.Controller.NUMBER)
+                .label("of")
+                .input("list", InputPart.Controller.VARIABLE)
+                .build());
+
+        define(Definition.builder(id("size"))
+                .category(listCategory)
+                .shape(NodeShape.INPUT)
+                .label("size")
+                .input("object", InputPart.Controller.ANY)
                 .build());
     }
 }

@@ -16,6 +16,7 @@ public class ScriptDatagen {
                 new MathGroup(),
                 new VariableGroup(),
                 new EventGroup(),
+                new WorldGroup(),
                 new DebugGroup()
         );
 

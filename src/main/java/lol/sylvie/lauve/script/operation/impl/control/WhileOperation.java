@@ -15,8 +15,8 @@ public class WhileOperation extends Operation {
 
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
+        Node target = substack(context, args, 0);
         while (bool(context, args, "condition")) {
-            Node target = substack(context, args, 0);
             Interpreter.walk(context, target);
         }
 

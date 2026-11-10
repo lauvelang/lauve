@@ -7,6 +7,7 @@ import lol.sylvie.lauve.script.runtime.script.Script;
 import lol.sylvie.lauve.util.Constants;
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.server.MinecraftServer;
 
 import java.util.HashMap;
 
@@ -56,6 +57,10 @@ public class Context {
         } else {
             this.setLocal(name, value);
         }
+    }
+
+    public MinecraftServer getServer() {
+        return Runtime.getServer();
     }
 
     public void log(String text, Object... args) {

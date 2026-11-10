@@ -1,6 +1,8 @@
 package lol.sylvie.lauve.script.runtime;
 
 import lol.sylvie.lauve.script.runtime.script.Script;
+import lombok.Getter;
+import net.minecraft.server.MinecraftServer;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -14,6 +16,9 @@ public class Runtime {
     private static final HashSet<Script> scripts = new HashSet<>();
     private static Path searchDirectory = Path.of("./lauve");
 
+    @Getter
+    private static MinecraftServer server;
+
     public static Object getGlobal(String name) {
         return globals.get(name);
     }
@@ -24,6 +29,10 @@ public class Runtime {
 
     public static void setSearchDirectory(Path searchDirectory) {
         Runtime.searchDirectory = searchDirectory;
+    }
+
+    public static void setServer(MinecraftServer server) {
+        Runtime.server = server;
     }
 
     public static void loadScript(Script script) {

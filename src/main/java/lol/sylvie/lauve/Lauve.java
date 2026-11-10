@@ -20,7 +20,7 @@ public class Lauve implements ModInitializer {
 		LOGGER.info("Hello Fabric world!");
 		LauveCommand.init();
 
-		ServerLifecycleEvents.SERVER_STARTED.register(server -> MinecraftEntrypoint.init());
+		ServerLifecycleEvents.SERVER_STARTED.register(MinecraftEntrypoint::init);
 	}
 
 	public static Identifier id(String path) {
