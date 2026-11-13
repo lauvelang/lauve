@@ -32,7 +32,7 @@ public class TypeCoercion {
         return 0d;
     }
 
-    // FIXME: bad
+    // FIXME: imprecise double -> integer conversion
     public static int toInt(Object object) {
         return (int) toNumber(object);
     }
