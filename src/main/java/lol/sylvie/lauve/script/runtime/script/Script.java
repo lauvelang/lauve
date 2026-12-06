@@ -1,6 +1,7 @@
 package lol.sylvie.lauve.script.runtime.script;
 
 import com.google.gson.JsonObject;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import lol.sylvie.lauve.Lauve;
 import lol.sylvie.lauve.events.LauveEvents;
 import lol.sylvie.lauve.events.api.Event;
@@ -8,12 +9,16 @@ import lol.sylvie.lauve.events.api.EventBus;
 import lol.sylvie.lauve.events.api.Listener;
 import lol.sylvie.lauve.script.datagen.impl.EventGroup;
 import lol.sylvie.lauve.script.operation.impl.control.LoadOperation;
+import lol.sylvie.lauve.script.runtime.Runtime;
 import lol.sylvie.lauve.script.runtime.interpreter.Context;
 import lol.sylvie.lauve.script.runtime.interpreter.Interpreter;
 import lol.sylvie.lauve.util.Constants;
 import lol.sylvie.lauve.util.Id;
+import lol.sylvie.lauve.util.RuntimeCommands;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.MinecraftServer;
 
 import java.io.File;
 import java.io.FileReader;
@@ -30,6 +35,8 @@ public class Script {
     private final HashMap<String, Node> operationNodes = new HashMap<>();
 
     private final HashSet<Listener<?>> eventListeners = new HashSet<>();
+
+    private final HashSet<LiteralArgumentBuilder<CommandSourceStack>> commands = new HashSet<>();
 
     public void loadFromDisk() {
         JsonObject root;
@@ -52,9 +59,11 @@ public class Script {
         }
     }
 
-    public void unregisterListeners() {
+    public void unload() {
         // todo: unsubscribe is inefficient with multiple items
         eventListeners.forEach(EventBus::unsubscribe);
+
+        commands.forEach(root -> RuntimeCommands.unregister(Runtime.getServer(), root));
     }
 
     public void registerListeners() {
@@ -79,6 +88,11 @@ public class Script {
             eventListeners.add(listener);
             EventBus.subscribe(listener);
         }
+    }
+
+    public void registerCommand(MinecraftServer server, LiteralArgumentBuilder<CommandSourceStack> root) {
+        RuntimeCommands.register(server, root);
+        commands.add(root);
     }
 
     public void run() {

@@ -7,7 +7,6 @@ import lol.sylvie.lauve.script.runtime.script.Node;
 import lol.sylvie.lauve.script.types.TypeCoercion;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 
 public class SizeOperation extends Operation {

@@ -45,8 +45,25 @@ export function promptSave(event: KeyboardEvent) {
     saveObject(script.serialize(), script.name, event);
 }
 
+const NAME_STORAGE_KEY = "script_name";
+const CONTENT_STORAGE_KEY = "script";
 export function initState() {
-    addScript(Script.newScript());
+    // Try to retrieve autosave script
+    let savedName = localStorage.getItem(NAME_STORAGE_KEY);
+    let savedScript = localStorage.getItem(CONTENT_STORAGE_KEY);
+    if (savedScript) {
+        try {
+            let parsed = Script.fromJson(savedName ?? "script.luv", JSON.parse(savedScript))
+            addScript(parsed)
+        } catch (_) {}
+    }
+
+    // If script didn't load for either parsing error or lack of one
+    if (!script) addScript(Script.newScript());
+
+    // Autosave
+    // TODO: Maybe save on script change or on page close?
+    setInterval(saveScriptToStorage, 5000);
 
     // Keyboard shortcuts
     window.addEventListener('keydown', (event) => {
@@ -63,4 +80,9 @@ export function initState() {
             }
         }
     })
+}
+
+export function saveScriptToStorage() {
+    localStorage.setItem(NAME_STORAGE_KEY, script.name);
+    localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(script.serialize()));
 }

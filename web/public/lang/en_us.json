@@ -16,7 +16,8 @@
         },
         "repeat": {
             "repeat": "repeat"
-        }
+        },
+        "control": "Control"
     },
     "event": {
         "_name": "Event",
@@ -40,7 +41,11 @@
         },
         "accessor": {
             "event": "event"
-        }
+        },
+        "entity": "Entity",
+        "server": "Server",
+        "player": "Player",
+        "event": "Miscellaneous"
     },
     "debug": {
         "_name": "Debug",
@@ -50,7 +55,8 @@
         },
         "missingno": {
             "unknown": "unknown"
-        }
+        },
+        "debug": "Debug !_!"
     },
     "variable": {
         "_name": "Variable",
@@ -82,13 +88,22 @@
             "add": "add item",
             "to": "to"
         },
-        "set_global": {},
+        "set_global": {
+            "set": "set",
+            "to": "to",
+            "globally": "globally"
+        },
         "size": {
             "size": "size of"
-        }
+        },
+        "new_object": {
+            "new": "new"
+        },
+        "list": "List",
+        "variable": "Variable"
     },
-    "math": {
-        "_name": "Math",
+    "operator": {
+        "_name": "Operators",
         "add": {
             "operand": "+"
         },
@@ -110,10 +125,7 @@
         },
         "round": {
             "round": "round"
-        }
-    },
-    "condition": {
-        "_name": "Condition",
+        },
         "equals": {
             "operand": "="
         },
@@ -131,7 +143,12 @@
         },
         "not": {
             "not": "not"
-        }
+        },
+        "contains": {
+            "operand": "in"
+        },
+        "math": "Math",
+        "conditional": "Conditionals"
     },
     "world": {
         "_name": "World",
@@ -141,6 +158,43 @@
         },
         "list_players": {
             "players": "all players"
-        }
+        },
+        "set_velocity": {
+            "set": "set velocity",
+            "to": "to"
+        },
+        "damage": {
+            "damage": "damage",
+            "by": "by"
+        },
+        "set_dimension": {
+            "set_dimension": "set dimension to"
+        },
+        "setblock": {
+            "setblock": "set block at",
+            "to": "to"
+        },
+        "add_velocity": {
+            "push": "push",
+            "by": "with impulse"
+        },
+        "teleport": {
+            "teleport": "teleport entity",
+            "to": "to"
+        },
+        "world": "World"
+    },
+    "command": {
+        "_name": "Command",
+        "accessor": {
+            "argument": "argument"
+        },
+        "argument": {
+            "with_arg": "with argument"
+        },
+        "register": {
+            "register": "command /"
+        },
+        "command": "Command"
     }
 }

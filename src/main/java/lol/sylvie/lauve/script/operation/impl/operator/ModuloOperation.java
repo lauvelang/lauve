@@ -1,4 +1,4 @@
-package lol.sylvie.lauve.script.operation.impl.condition;
+package lol.sylvie.lauve.script.operation.impl.operator;
 
 import lol.sylvie.lauve.script.operation.Operation;
 import lol.sylvie.lauve.script.runtime.interpreter.Context;
@@ -7,13 +7,17 @@ import lol.sylvie.lauve.script.runtime.script.Node;
 
 import java.util.Map;
 
-public class NotOperation extends Operation {
-    public NotOperation() {
-        super("not");
+public class ModuloOperation extends Operation {
+    public ModuloOperation() {
+        super("modulo");
     }
 
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
-        return !bool(context, args, "value");
+        double first = number(context, args, "first");
+        double second = number(context, args, "second");
+        if (second == 0) return Double.MAX_VALUE;
+
+        return first % second;
     }
 }

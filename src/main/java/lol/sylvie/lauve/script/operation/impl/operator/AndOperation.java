@@ -1,4 +1,4 @@
-package lol.sylvie.lauve.script.operation.impl.condition;
+package lol.sylvie.lauve.script.operation.impl.operator;
 
 import lol.sylvie.lauve.script.operation.Operation;
 import lol.sylvie.lauve.script.runtime.interpreter.Context;
@@ -7,16 +7,16 @@ import lol.sylvie.lauve.script.runtime.script.Node;
 
 import java.util.Map;
 
-public class GreaterThanOperation extends Operation {
-    public GreaterThanOperation() {
-        super("greater_than");
+public class AndOperation extends Operation {
+    public AndOperation() {
+        super("and");
     }
 
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
-        double first = number(context, args, "first");
-        double second = number(context, args, "second");
+        boolean first = bool(context, args, "first");
+        boolean second = bool(context, args, "second");
 
-        return first > second;
+        return first && second;
     }
 }

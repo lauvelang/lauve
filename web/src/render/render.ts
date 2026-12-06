@@ -6,7 +6,7 @@ import {DEFINITIONS, InputController, lookupColor, NodeShapeConnectivity, Part} 
 import {lookupForGroup, lookupForNode, lookupForOption, lookupGroupName} from "../editor/translations";
 import {Id, pointInBounds, Rectangle} from "../utils";
 import {draggingNode, initEditor, isDraggingNode, tickEditor} from "../editor/editor";
-import {darkenColor, intArrayToString} from "./color";
+import {relightColor, intArrayToString} from "./color";
 
 let flavor = flavors.mocha.colors;
 
@@ -287,7 +287,6 @@ export function renderFullNode(root: Node) {
 
     let color = lookupColor(root.opcode.namespace)
     let colorString = intArrayToString(color);
-    let darkColorString = intArrayToString(darkenColor(color));
 
     let blockWidth = root.renderBB.width;
     let substack = null;
@@ -301,9 +300,11 @@ export function renderFullNode(root: Node) {
         hoveredFieldController = null;
     }
 
+    let outlineColorString = intArrayToString(relightColor(color, false ? 0.95 : 0.9));
+
     let endOfTitleY = root.renderBB.y + root.titleBB.height;
     if (isDraggingNode && !isDraggedInput) {
-        compareHookPoint(root.renderBB.x, endOfTitleY, root)
+        compareHookPoint(root.renderBB.x, root.renderBB.y + root.renderBB.height, root)
     }
 
     // Handle child nodes
@@ -328,7 +329,7 @@ export function renderFullNode(root: Node) {
 
     // Render self
     fillColor(colorString);
-    strokeColor(darkColorString);
+    strokeColor(outlineColorString);
 
     if (definition.shape !== "input") {
         let connectivity  = NodeShapeConnectivity[definition.shape];
@@ -350,7 +351,7 @@ export function renderFullNode(root: Node) {
         if (root.mayHaveSubstacks()) {
             let tailHeight = root.renderBB.height - root.titleBB.height - SUBSTACK_TAIL_HEIGHT + 2;
             let tailY = endOfTitleY - 1;
-            fillColor(darkColorString);
+            fillColor(outlineColorString);
             ctx.fillRect(root.renderBB.x - 1, tailY, SUBSTACK_INDENT + 2, tailHeight)
             fillColor(colorString);
             ctx.fillRect(root.renderBB.x + 1, tailY, SUBSTACK_INDENT - 2, tailHeight)
@@ -387,7 +388,7 @@ export function renderFullNode(root: Node) {
 
                     let fy = y + ((root.titleBB.height - FIELD_HEIGHT) / 2);
                     fillColor(isOption ? colorString : flavor.text.hex);
-                    strokeColor(isOption ? darkColorString : flavor.subtext0.hex);
+                    strokeColor(isOption ? outlineColorString : flavor.subtext0.hex);
 
                     strokeAndFillRect(cx, fy, fWidth, FIELD_HEIGHT);
 
@@ -463,7 +464,7 @@ function drawHookIndicator() {
         flavor.text.hex);
 }
 
-const MINIMIZED_TOOLBOX_WIDTH = 80;
+export const MINIMIZED_TOOLBOX_WIDTH = 80;
 let toolboxWidth = MINIMIZED_TOOLBOX_WIDTH;
 const TOOLBOX_NODES: Map<string, Map<string, Node[]>> = new Map();
 function initToolbox() {
@@ -480,8 +481,11 @@ function initToolbox() {
 
             calculateSizes(node);
             defaults.push(node);
-
         }
+
+        categories.forEach((value) => {
+            value.sort((a, b) => a.definition.placement - b.definition.placement)
+        })
 
         TOOLBOX_NODES.set(group, categories)
     }
@@ -507,6 +511,13 @@ const TOOLBOX_NODE_MARGIN = 24;
 
 export let selectedToolboxGroup: string | null = null;
 export let hoveredToolboxGroup: string | null = null;
+let toolboxScrollY: number = 0;
+let toolboxHeight: number = 0;
+
+export function scrollToolbox(delta: number) {
+    toolboxScrollY = Math.min(Math.max(toolboxScrollY + delta, 0), Math.max(canvas.height, toolboxHeight) - canvas.height)
+}
+
 function drawToolbox() {
     fillColor(flavor.base.hex)
     ctx.fillRect(0, 0, toolboxWidth, canvas.height);
@@ -518,6 +529,7 @@ function drawToolbox() {
 
     toolboxWidth = MINIMIZED_TOOLBOX_WIDTH;
 
+    // Draw toolbox groups
     for (let group in DEFINITIONS) {
         let name = lookupGroupName(group)
         let color = lookupColor(group)
@@ -550,9 +562,10 @@ function drawToolbox() {
 
     if (!selectedToolboxGroup) return;
 
+    // Render toolbox nodes
     let x = MINIMIZED_TOOLBOX_WIDTH + TOOLBOX_NODE_MARGIN;
     toolboxWidth += TOOLBOX_NODE_MARGIN
-    y = TOOLBOX_NODE_MARGIN;
+    y = TOOLBOX_NODE_MARGIN - toolboxScrollY;
     let maxNodeWidth = 0;
 
     let nodesForGroup = TOOLBOX_NODES.get(selectedToolboxGroup)!;
@@ -576,6 +589,7 @@ function drawToolbox() {
     }
 
     toolboxWidth += maxNodeWidth + TOOLBOX_NODE_MARGIN;
+    toolboxHeight = y + toolboxScrollY;
 
     strokeColor(flavor.surface0.hex)
     ctx.beginPath();

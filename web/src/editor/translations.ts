@@ -9,7 +9,7 @@ export function lookupForNode(opcode: Id, part: string) {
 
 export function lookupForOption(opcode: Id, part: string, selected: string): string {
     let map = lookupForNode(opcode, part);
-    return map[selected];
+    return map[selected] ?? selected;
 }
 
 export function lookupForGroup(name: string, key: string): string {

@@ -7,7 +7,7 @@ import {
     hoveredFieldController,
     hoveredFieldRect,
     hoveredNode,
-    hoveredToolboxGroup, innerHookStack,
+    hoveredToolboxGroup, innerHookStack, scrollToolbox,
     selectToolboxGroup,
     setCursor,
     xInToolbox
@@ -300,7 +300,12 @@ function handleMouseUp(event: MouseEvent) {
     isDraggingCamera = false;
     if (isDraggingNode)
         finishNodeDrag()
+}
 
+function handleMouseScroll(event: WheelEvent) {
+    if (!xInToolbox(canvasMouseX)) return;
+
+    scrollToolbox(event.deltaY);
 }
 
 export function initEditor(canvas: HTMLCanvasElement) {
@@ -310,4 +315,5 @@ export function initEditor(canvas: HTMLCanvasElement) {
 
     canvas.addEventListener("mousedown", handleMouseDown);
     canvas.addEventListener("mouseup", handleMouseUp);
+    canvas.addEventListener("wheel", handleMouseScroll)
 }

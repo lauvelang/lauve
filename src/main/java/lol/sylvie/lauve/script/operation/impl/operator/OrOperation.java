@@ -1,4 +1,4 @@
-package lol.sylvie.lauve.script.operation.impl.condition;
+package lol.sylvie.lauve.script.operation.impl.operator;
 
 import lol.sylvie.lauve.script.operation.Operation;
 import lol.sylvie.lauve.script.runtime.interpreter.Context;
@@ -7,9 +7,9 @@ import lol.sylvie.lauve.script.runtime.script.Node;
 
 import java.util.Map;
 
-public class AndOperation extends Operation {
-    public AndOperation() {
-        super("and");
+public class OrOperation extends Operation {
+    public OrOperation() {
+        super("or");
     }
 
     @Override
@@ -17,6 +17,6 @@ public class AndOperation extends Operation {
         boolean first = bool(context, args, "first");
         boolean second = bool(context, args, "second");
 
-        return first && second;
+        return first || second;
     }
 }

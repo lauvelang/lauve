@@ -27,6 +27,16 @@ public abstract class BlockGroup {
         this.definitions.put(definition.getDescribes(), definition);
     }
 
+    protected int index = 0;
+    protected void resetOrder() {
+        index = 0;
+    }
+
+    protected void defineInOrder(Definition.DefinitionBuilder builder) {
+        define(builder.placement(index).build());
+        index++;
+    }
+
     protected Id id(String path) {
         return new Id(this.namespace, path);
     }

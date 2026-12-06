@@ -32,6 +32,8 @@ public class EventGroup extends BlockGroup {
 
         // Specific event blocks
         LauveEvents.EVENTS.forEach((id, clazz) -> {
+            if (clazz.isAnnotationPresent(UserUnfriendly.class)) return;
+
             Definition.DefinitionBuilder builder = Definition.builder(id(id))
                     .shape(NodeShape.START)
                     .label("name");

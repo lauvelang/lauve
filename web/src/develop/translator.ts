@@ -33,10 +33,6 @@ function addEditorWidgetThing(id: Id, definition: Definition) {
                 let translated = TRANSLATIONS[id.namespace]?.[id.path]?.[part.id];
                 input.value = translated ?? "";
 
-                let button = document.createElement("button");
-                button.innerText = "Set";
-                label.appendChild(button);
-
                 container.appendChild(label);
 
                 break
@@ -52,6 +48,31 @@ function addEditorWidgetThing(id: Id, definition: Definition) {
     document.body.appendChild(container);
 }
 
+function addCategoryWidgetThing(category: string, namespace: string) {
+    const container = document.createElement("div");
+
+    const header = document.createElement("h1");
+    header.innerText = "CATEGORY: " + namespace + "/" + category;
+    container.appendChild(header);
+
+    let input = document.createElement("input");
+    input.type = "text";
+    input.addEventListener("blur", () => {
+        if (input.value) {
+            TRANSLATIONS[namespace][category] = input.value;
+        } else {
+            delete TRANSLATIONS[namespace][category];
+        }
+    });
+
+    let translated = TRANSLATIONS[namespace]?.[category];
+    input.value = translated ?? "";
+
+    container.appendChild(input)
+
+    document.body.appendChild(container);
+}
+
 const LANG_CODE = "en_us";
 
 function main() {
@@ -61,12 +82,17 @@ function main() {
 
     for (let namespace in DEFINITIONS) {
         let group = DEFINITIONS[namespace];
+        let categories: Set<string> = new Set();
         for (let name in group) {
             let definition = group[name];
             if (Array.isArray(definition)) continue;
 
             addEditorWidgetThing(new Id(namespace, name), definition);
+            if (definition.category) categories.add(definition.category);
+            else categories.add(namespace)
         }
+
+        categories.forEach(str => addCategoryWidgetThing(str, namespace))
     }
 }
 

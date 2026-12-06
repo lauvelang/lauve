@@ -29,6 +29,9 @@ public class Definition implements JsonSerializable {
     private int substacks = 0;
 
     @Builder.Default
+    private int placement = 0;
+
+    @Builder.Default
     private String category = null;
 
     @Builder.Default
@@ -39,6 +42,7 @@ public class Definition implements JsonSerializable {
         JsonObject root = new JsonObject();
 
         if (substacks > 0) root.addProperty("substacks", this.substacks);
+        root.addProperty("placement", this.placement);
         root.addProperty("shape", this.shape.name().toLowerCase(Locale.ROOT));
 
         if (category != null) root.addProperty("category", category);
@@ -70,6 +74,17 @@ public class Definition implements JsonSerializable {
 
         public DefinitionBuilder input(String id, InputPart.Controller controller) {
             return this.input(id, controller, null);
+        }
+
+        public DefinitionBuilder xyz(@Nullable String prefix) {
+            if (prefix == null) prefix = "";
+            return this.input(prefix + "x", InputPart.Controller.NUMBER, "0")
+                    .input(prefix + "y", InputPart.Controller.NUMBER, "100")
+                    .input(prefix + "z", InputPart.Controller.NUMBER, "0");
+        }
+
+        public DefinitionBuilder xyz() {
+            return this.xyz(null);
         }
 
         public DefinitionBuilder option(String id, List<String> options) {

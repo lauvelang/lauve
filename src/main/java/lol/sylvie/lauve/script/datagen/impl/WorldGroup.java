@@ -6,6 +6,8 @@ import lol.sylvie.lauve.script.datagen.definition.Definition;
 import lol.sylvie.lauve.script.datagen.definition.NodeShape;
 import lol.sylvie.lauve.script.datagen.definition.part.InputPart;
 
+import java.util.List;
+
 public class WorldGroup extends BlockGroup {
     public WorldGroup() {
         super("world", Palette.MOCHA.blue().components());
@@ -29,9 +31,40 @@ public class WorldGroup extends BlockGroup {
                 .label("teleport")
                 .input("entity", InputPart.Controller.ANY)
                 .label("to")
-                .input("x", InputPart.Controller.NUMBER)
-                .input("y", InputPart.Controller.NUMBER)
-                .input("z", InputPart.Controller.NUMBER)
+                .xyz()
+                .build());
+
+        define(Definition.builder(id("add_velocity"))
+                .label("push")
+                .input("entity", InputPart.Controller.ANY)
+                .label("by")
+                .xyz()
+                .build());
+
+        define(Definition.builder(id("set_velocity"))
+                .label("set")
+                .input("entity", InputPart.Controller.ANY)
+                .label("to")
+                .xyz()
+                .build());
+
+        define(Definition.builder(id("damage"))
+                .label("damage")
+                .input("entity", InputPart.Controller.ANY)
+                .label("by")
+                .input("amount", InputPart.Controller.NUMBER)
+                .build());
+
+        define(Definition.builder(id("setblock"))
+                .label("setblock")
+                .xyz()
+                .label("to")
+                .input("block", InputPart.Controller.STRING, "ice")
+                .build());
+
+        define(Definition.builder(id("set_dimension"))
+                .label("set_dimension")
+                .option("dimension", List.of("overworld", "the_nether", "the_end")) // TODO: make datagen
                 .build());
     }
 }

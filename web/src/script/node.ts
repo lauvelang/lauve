@@ -170,7 +170,7 @@ export class Node {
             next: this.next
         }
 
-        if (this.parent) {
+        if (!this.parent) {
             obj.x = this.renderBB.x;
             obj.y = this.renderBB.y;
         }

@@ -2,6 +2,9 @@ import {Node} from "./node";
 import {Id} from "../utils";
 
 import {v4 as uuidv4} from 'uuid';
+import {MINIMIZED_TOOLBOX_WIDTH} from "../render/render";
+
+const CAMERA_DEFAULT_MARGIN = 24;
 
 export class Script {
     runtimeUuid: string;
@@ -13,7 +16,7 @@ export class Script {
         this.runtimeUuid = uuidv4();
         this.name = name;
         this.nodes = new Map<string, Node>();
-        this.camera = [0, 0]
+        this.camera = [MINIMIZED_TOOLBOX_WIDTH + CAMERA_DEFAULT_MARGIN, CAMERA_DEFAULT_MARGIN]
     }
 
     addNode(node: Node) {

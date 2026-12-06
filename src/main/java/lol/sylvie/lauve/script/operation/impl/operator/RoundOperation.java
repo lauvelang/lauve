@@ -1,4 +1,4 @@
-package lol.sylvie.lauve.script.operation.impl.math;
+package lol.sylvie.lauve.script.operation.impl.operator;
 
 import lol.sylvie.lauve.script.operation.Operation;
 import lol.sylvie.lauve.script.runtime.interpreter.Context;
@@ -7,16 +7,15 @@ import lol.sylvie.lauve.script.runtime.script.Node;
 
 import java.util.Map;
 
-public class SubtractOperation extends Operation {
-    public SubtractOperation() {
-        super("subtract");
+public class RoundOperation extends Operation {
+    public RoundOperation() {
+        super("round");
     }
 
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
-        double first = number(context, args, "first");
-        double second = number(context, args, "second");
+        double value = number(context, args, "value");
 
-        return first - second;
+        return Math.round(value);
     }
 }

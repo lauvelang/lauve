@@ -1,4 +1,4 @@
-package lol.sylvie.lauve.script.operation.impl.condition;
+package lol.sylvie.lauve.script.operation.impl.operator;
 
 import lol.sylvie.lauve.script.operation.Operation;
 import lol.sylvie.lauve.script.runtime.interpreter.Context;

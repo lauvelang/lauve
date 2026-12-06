@@ -50,12 +50,12 @@ export function hslToRgb(h: number, s: number, l: number): [number, number, numb
     return [ r * 255, g * 255, b * 255 ];
 }
 
-export function intArrayToString(color: [number, number, number]) {
-    return `rgb(${color[0]}, ${color[1]}, ${color[2]})`
+export function intArrayToString(color: [number, number, number] | [number, number, number, number]) {
+    return `rgb(${color[0]}, ${color[1]}, ${color[2]}` + (color.length === 4 ? `, ${color[3]}` : "") + ")";
 }
 
-export function darkenColor(color: [number, number, number]) {
+export function relightColor(color: [number, number, number], factor: number) {
     let darkened = rgbToHsl(...color);
-    darkened[2] *= 0.9;
+    darkened[2] *= factor;
     return hslToRgb(...darkened)
 }

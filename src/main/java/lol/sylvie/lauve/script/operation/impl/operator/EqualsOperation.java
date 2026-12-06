@@ -1,4 +1,4 @@
-package lol.sylvie.lauve.script.operation.impl.math;
+package lol.sylvie.lauve.script.operation.impl.operator;
 
 import lol.sylvie.lauve.script.operation.Operation;
 import lol.sylvie.lauve.script.runtime.interpreter.Context;
@@ -8,9 +8,9 @@ import lol.sylvie.lauve.script.types.TypeCoercion;
 
 import java.util.Map;
 
-public class AddOperation extends Operation {
-    public AddOperation() {
-        super("add");
+public class EqualsOperation extends Operation {
+    public EqualsOperation() {
+        super("equals");
     }
 
     @Override
@@ -18,13 +18,6 @@ public class AddOperation extends Operation {
         Object first = object(context, args, "first");
         Object second = object(context, args, "second");
 
-        boolean isFirstNumber = TypeCoercion.canBeNumber(first);
-        boolean isSecondNumber = TypeCoercion.canBeNumber(second);
-
-         if (isFirstNumber && isSecondNumber) {
-            return TypeCoercion.toNumber(first) + TypeCoercion.toNumber(second);
-        }
-
-         return TypeCoercion.toString(first) + TypeCoercion.toString(second);
+        return TypeCoercion.coerciveEquals(first, second);
     }
 }

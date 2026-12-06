@@ -12,11 +12,11 @@ public class ScriptDatagen {
     static void main() {
         List<BlockGroup> blocks = List.of(
                 new ControlGroup(),
-                new ConditionGroup(),
-                new MathGroup(),
-                new VariableGroup(),
+                new OperatorsGroup(),
                 new EventGroup(),
+                new CommandGroup(),
                 new WorldGroup(),
+                new VariableGroup(),
                 new DebugGroup()
         );
 

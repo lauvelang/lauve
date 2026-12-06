@@ -1,6 +1,7 @@
 package lol.sylvie.lauve.script.runtime;
 
 import lol.sylvie.lauve.script.runtime.script.Script;
+import lol.sylvie.lauve.util.Constants;
 import lombok.Getter;
 import net.minecraft.server.MinecraftServer;
 
@@ -36,18 +37,23 @@ public class Runtime {
     }
 
     public static void loadScript(Script script) {
-        script.loadFromDisk();
-        scripts.add(script);
-        script.run();
+        try {
+            script.loadFromDisk();
+            scripts.add(script);
+            script.run();
+        } catch (RuntimeException e) {
+            Constants.LOGGER.error("Couldn't load script {}", script.getFile().getName(), e);
+            scripts.remove(script);
+        }
     }
 
     public static void unloadScript(Script script) {
-        script.unregisterListeners();
+        script.unload();
         scripts.remove(script);
     }
 
     public static void unloadAll() {
-        scripts.forEach(Script::unregisterListeners);
+        scripts.forEach(Script::unload);
         scripts.clear();
     }
 
@@ -63,7 +69,10 @@ public class Runtime {
     }
 
     public static void reloadAll() {
-        unloadAll();
+        try {
+        unloadAll(); } catch (Exception e) {
+            e.printStackTrace();
+        }
         loadAll();
     }
 }

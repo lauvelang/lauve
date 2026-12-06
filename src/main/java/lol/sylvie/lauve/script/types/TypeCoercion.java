@@ -3,6 +3,7 @@ package lol.sylvie.lauve.script.types;
 import lol.sylvie.lauve.Lauve;
 
 import java.lang.reflect.Field;
+import java.util.Collection;
 
 public class TypeCoercion {
     // Getters
@@ -40,11 +41,12 @@ public class TypeCoercion {
     public static String toString(Object value) {
         if (value instanceof String string) return string;
         if (value instanceof Number number) return String.valueOf(number);
+        if (value instanceof Boolean bool) return String.valueOf(bool);
 
         String registered = CoercionRegistry.convert(value, String.class);
         if (registered != null) return registered;
 
-        return value.toString();
+        return value == null ? "" : value.toString();
     }
 
     public static boolean toBool(Object value) {
@@ -60,6 +62,30 @@ public class TypeCoercion {
 
     public static boolean fuzzyEquals(double x, double y) {
         return Math.abs(x - y) < 1E-6;
+    }
+
+    public static boolean coerciveEquals(Object first, Object second) {
+        // If either are null, they can only be equal if both are null
+        if (first == null || second == null) {
+            return (first == null && second == null);
+        }
+
+        // Fuzzy number equality
+        if (TypeCoercion.canBeNumber(first) && TypeCoercion.canBeNumber(second)) {
+            double firstD = TypeCoercion.toNumber(first);
+            double secondD = TypeCoercion.toNumber(second);
+            return TypeCoercion.fuzzyEquals(firstD, secondD);
+        }
+
+        // Equate string values otherwise
+        // TODO: Check if this catches all cases
+        String firstValue = TypeCoercion.toString(first);
+        String secondValue = TypeCoercion.toString(second);
+        return firstValue.equals(secondValue);
+    }
+
+    public static boolean coerciveContains(Collection<?> collection, Object value) {
+        return collection.stream().anyMatch(obj -> coerciveEquals(obj, value));
     }
 
     // Setters

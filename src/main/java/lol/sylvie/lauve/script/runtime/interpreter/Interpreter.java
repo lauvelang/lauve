@@ -9,6 +9,7 @@ import java.util.HashMap;
 
 public class Interpreter {
     public static void walk(Context context, Node start) {
+        if (start == null) return;
         Node current = start;
         do {
             Operation operation = current.operation();

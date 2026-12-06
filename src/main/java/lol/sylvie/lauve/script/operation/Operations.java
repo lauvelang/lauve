@@ -1,16 +1,16 @@
 package lol.sylvie.lauve.script.operation;
 
 import lol.sylvie.lauve.events.LauveEvents;
-import lol.sylvie.lauve.script.operation.impl.condition.*;
+import lol.sylvie.lauve.script.operation.impl.command.ArgumentAccessOperation;
+import lol.sylvie.lauve.script.operation.impl.command.RegisterArgumentOperation;
+import lol.sylvie.lauve.script.operation.impl.command.RegisterCommandOperation;
+import lol.sylvie.lauve.script.operation.impl.operator.*;
 import lol.sylvie.lauve.script.operation.impl.control.*;
 import lol.sylvie.lauve.script.operation.impl.debug.LogOperation;
 import lol.sylvie.lauve.script.operation.impl.event.EventAccessOperation;
 import lol.sylvie.lauve.script.operation.impl.event.EventStartOperation;
-import lol.sylvie.lauve.script.operation.impl.math.*;
 import lol.sylvie.lauve.script.operation.impl.variable.*;
-import lol.sylvie.lauve.script.operation.impl.world.ListPlayersOperation;
-import lol.sylvie.lauve.script.operation.impl.world.SendMessageOperation;
-import lol.sylvie.lauve.script.operation.impl.world.TeleportOperation;
+import lol.sylvie.lauve.script.operation.impl.world.*;
 import lol.sylvie.lauve.util.Id;
 
 import java.util.HashMap;
@@ -35,7 +35,7 @@ public class Operations {
         // Debug
         register(LogOperation::new);
 
-        // Math
+        // Operations
         register(AddOperation::new);
         register(SubtractOperation::new);
         register(MultiplyOperation::new);
@@ -45,11 +45,11 @@ public class Operations {
         register(RandomNumberOperation::new);
         register(RoundOperation::new);
 
-        // Conditions
         register(NotOperation::new);
         register(EqualsOperation::new);
         register(LessThanOperation::new);
         register(GreaterThanOperation::new);
+        register(ContainsOperation::new);
 
         register(AndOperation::new);
         register(OrOperation::new);
@@ -59,6 +59,7 @@ public class Operations {
         register(new SetOperation("set_global", true));
         register(GetOperation::new);
         register(IncrementOperation::new);
+        register(NewObjectOperation::new);
 
         register(SizeOperation::new);
         register(AppendListOperation::new);
@@ -81,6 +82,16 @@ public class Operations {
         // World
         register(ListPlayersOperation::new);
         register(SendMessageOperation::new);
+        register(AddVelocityOperation::new);
+        register(SetVelocityOperation::new);
         register(TeleportOperation::new);
+        register(DamageOperation::new);
+        register(SetBlockOperation::new);
+        register(SetDimensionOperation::new);
+
+        // Command
+        register(RegisterCommandOperation::new);
+        register(RegisterArgumentOperation::new);
+        register(ArgumentAccessOperation::new);
     }
 }

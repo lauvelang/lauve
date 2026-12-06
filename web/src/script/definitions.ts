@@ -35,6 +35,7 @@ export type Part = {
 
 export type Definition = {
     substacks: number,
+    placement: number,
     shape: NodeShape,
     description: Part[],
     category?: string,

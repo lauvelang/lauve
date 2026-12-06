@@ -1,0 +1,3 @@
+classTweaker  v1  official
+accessible field net/minecraft/commands/arguments/EntityArgument single Z
+accessible field net/minecraft/commands/arguments/EntityArgument playersOnly Z

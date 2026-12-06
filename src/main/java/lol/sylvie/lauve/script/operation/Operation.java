@@ -6,12 +6,16 @@ import lol.sylvie.lauve.script.runtime.script.Node;
 import lol.sylvie.lauve.script.types.TypeCoercion;
 import lol.sylvie.lauve.util.*;
 import lombok.Getter;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 @Getter
 public abstract class Operation extends IdentifiedObject {
@@ -30,8 +34,8 @@ public abstract class Operation extends IdentifiedObject {
         }
 
         Node inner = context.getScript().getNode(argument.references());
-        Operation operation = inner.operation();
-        return operation.operate(context, inner, inner.args());
+        Operation operation = inner == null ? null : inner.operation();
+        return operation == null ? null : operation.operate(context, inner, inner.args());
     }
 
     protected static Object object(Context context, Map<String, Argument> args, String key) {
@@ -64,6 +68,18 @@ public abstract class Operation extends IdentifiedObject {
         return TypeCoercion.toNumber(object(context, args, key));
     }
 
+    protected static Vec3 xyz(Context context, Map<String, Argument> args, @Nullable String prefix) {
+        if (prefix == null) prefix = "";
+        double x = integer(context, args, prefix + "x");
+        double y = integer(context, args, prefix + "y");
+        double z = integer(context, args, prefix + "z");
+        return new Vec3(x, y, z);
+    }
+
+    protected static Vec3 xyz(Context context, Map<String, Argument> args) {
+        return xyz(context, args, null);
+    }
+
     protected static Integer integer(Context context, Map<String, Argument> args, String key) {
         return number(context, args, key).intValue();
     }
@@ -91,6 +107,11 @@ public abstract class Operation extends IdentifiedObject {
         return List.of();
     }
 
+    protected static <T> void forEachOfMultiple(Context context, Map<String, Argument> args, String key, Class<T> targetClass, Consumer<T> action) {
+        listOfOneOrMore(context, args, key, targetClass).forEach(action);
+    }
+
+
     protected static Entity entity(Context context, Map<String, Argument> args, String key) {
         return objectOfType(context, args, key, Entity.class);
     }
@@ -101,6 +122,11 @@ public abstract class Operation extends IdentifiedObject {
 
     protected static List<ServerPlayer> players(Context context, Map<String, Argument> args, String key) {
         return listOfOneOrMore(context, args, key, ServerPlayer.class);
+    }
+
+    protected static Identifier identifier(Context context, Map<String, Argument> args, String key) {
+        String string = string(context, args, key);
+        return Identifier.tryParse(string);
     }
 
     public abstract Object operate(Context context, Node node, Map<String, Argument> args);
