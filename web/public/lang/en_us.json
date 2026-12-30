@@ -17,7 +17,13 @@
         "repeat": {
             "repeat": "repeat"
         },
-        "control": "Control"
+        "control": "Control",
+        "for_each": {
+            "for": "for each �",
+            "in": "in"
+        },
+        "conditionals": "Conditionals",
+        "loops": "Loops"
     },
     "event": {
         "_name": "Event",
@@ -76,11 +82,11 @@
             "by": "by"
         },
         "get_list": {
-            "get": "get item #",
+            "get": "get item",
             "of": "of"
         },
         "set_list": {
-            "set": "set item #",
+            "set": "set item",
             "of": "of",
             "to": "to"
         },
@@ -99,7 +105,7 @@
         "new_object": {
             "new": "new"
         },
-        "list": "List",
+        "list": "Collection",
         "variable": "Variable"
     },
     "operator": {
@@ -148,7 +154,19 @@
             "operand": "in"
         },
         "math": "Math",
-        "conditional": "Conditionals"
+        "conditional": "Conditionals",
+        "vec3_z": {
+            "field": "z of"
+        },
+        "vec3_y": {
+            "field": "y of"
+        },
+        "vec3_x": {
+            "field": "x of"
+        },
+        "new_vec3": {
+            "vec": "xyz"
+        }
     },
     "world": {
         "_name": "World",
@@ -182,7 +200,9 @@
             "teleport": "teleport entity",
             "to": "to"
         },
-        "world": "World"
+        "world": "World",
+        "entity": "Entity",
+        "player": "Player"
     },
     "command": {
         "_name": "Command",

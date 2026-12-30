@@ -9,8 +9,25 @@
     <script src="bundle.js" defer></script>
 </head>
 <body>
-    <div class="throbber">
+    <div class="overlay throbber">
         <span class="spinner">❤</span>
+    </div>
+
+    <div class="overlay error">
+        <h1>Oh no! :(</h1>
+        <h2>Lauve ran into an unexpected error!</h2>
+
+        <code class="details"></code>
+
+        <nav class="button actions">
+            <button class="reset">Clear Script</button>
+            <button class="backup">Backup Script</button>
+            <button class="refresh">Refresh</button>
+        </nav>
+
+        <nav class="link actions">
+            <a href="https://github.com/lauvelang/lauve/issues" target="_blank">Report on GitHub</a>
+        </nav>
     </div>
 
     <canvas></canvas>

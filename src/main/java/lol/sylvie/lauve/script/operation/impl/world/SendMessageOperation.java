@@ -7,6 +7,7 @@ import lol.sylvie.lauve.script.runtime.script.Node;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -17,7 +18,7 @@ public class SendMessageOperation extends Operation {
 
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
-        List<ServerPlayer> players = listOfOneOrMore(context, args, "player", ServerPlayer.class);
+        Collection<ServerPlayer> players = oneOrMore(context, args, "player", ServerPlayer.class);
         if (players == null) return null;
 
         String message = string(context, args, "message");

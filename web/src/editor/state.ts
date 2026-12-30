@@ -41,12 +41,12 @@ export function promptLoad(event: KeyboardEvent) {
     event.preventDefault();
 }
 
-export function promptSave(event: KeyboardEvent) {
+export function promptSave(event: Event) {
     saveObject(script.serialize(), script.name, event);
 }
 
-const NAME_STORAGE_KEY = "script_name";
-const CONTENT_STORAGE_KEY = "script";
+export const NAME_STORAGE_KEY = "script_name";
+export const CONTENT_STORAGE_KEY = "script";
 export function initState() {
     // Try to retrieve autosave script
     let savedName = localStorage.getItem(NAME_STORAGE_KEY);
@@ -85,4 +85,9 @@ export function initState() {
 export function saveScriptToStorage() {
     localStorage.setItem(NAME_STORAGE_KEY, script.name);
     localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(script.serialize()));
+}
+
+export function clearScriptFromStorage() {
+    localStorage.removeItem(NAME_STORAGE_KEY)
+    localStorage.removeItem(CONTENT_STORAGE_KEY)
 }

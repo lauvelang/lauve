@@ -31,11 +31,23 @@ public class LauveCommand {
         });
     }
 
+    public static LiteralArgumentBuilder<CommandSourceStack> listCommand() {
+        return Commands.literal("list").executes(context -> {
+            context.getSource().sendSuccess(() -> Component.literal("Lauve Scripts:"), false);
+            Runtime.getScripts().forEach(script -> {
+                context.getSource().sendSuccess(() -> Component.literal("- " + script.getFile().getName()), false);
+            });
+
+            return 0;
+        });
+    }
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext ctx, Commands.CommandSelection environment) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(Lauve.MOD_ID)
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
 
         root.then(reloadCommand());
+        root.then(listCommand());
 
         dispatcher.register(root);
     }

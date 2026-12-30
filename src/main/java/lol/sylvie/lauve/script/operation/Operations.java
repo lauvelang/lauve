@@ -2,6 +2,7 @@ package lol.sylvie.lauve.script.operation;
 
 import lol.sylvie.lauve.events.LauveEvents;
 import lol.sylvie.lauve.script.operation.impl.command.ArgumentAccessOperation;
+import lol.sylvie.lauve.script.operation.impl.command.CommandPlayerOperation;
 import lol.sylvie.lauve.script.operation.impl.command.RegisterArgumentOperation;
 import lol.sylvie.lauve.script.operation.impl.command.RegisterCommandOperation;
 import lol.sylvie.lauve.script.operation.impl.operator.*;
@@ -12,6 +13,7 @@ import lol.sylvie.lauve.script.operation.impl.event.EventStartOperation;
 import lol.sylvie.lauve.script.operation.impl.variable.*;
 import lol.sylvie.lauve.script.operation.impl.world.*;
 import lol.sylvie.lauve.util.Id;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
 import java.util.function.Supplier;
@@ -36,8 +38,8 @@ public class Operations {
         register(LogOperation::new);
 
         // Operations
-        register(AddOperation::new);
-        register(SubtractOperation::new);
+        register(new AddOperation("add", false));
+        register(new AddOperation("subtract", true));
         register(MultiplyOperation::new);
         register(DivideOperation::new);
         register(ModuloOperation::new);
@@ -54,17 +56,23 @@ public class Operations {
         register(AndOperation::new);
         register(OrOperation::new);
 
+        register(NewVec3Operation::new);
+        register(new FieldVec3Operation("vec3_x", Vec3::x));
+        register(new FieldVec3Operation("vec3_y", Vec3::y));
+        register(new FieldVec3Operation("vec3_z", Vec3::z));
+
         // Variables
-        register(new SetOperation("set", false));
-        register(new SetOperation("set_global", true));
-        register(GetOperation::new);
+        register(new SetVariableOperation("set", false));
+        register(new SetVariableOperation("set_global", true));
+        register(GetVariableOperation::new);
         register(IncrementOperation::new);
         register(NewObjectOperation::new);
 
         register(SizeOperation::new);
-        register(AppendListOperation::new);
-        register(GetListOperation::new);
-        register(SetListOperation::new);
+        register(AppendCollectionOperation::new);
+        register(RemoveCollectionOperation::new);
+        register(GetCollectionOperation::new);
+        register(SetCollectionOperation::new);
 
         // Event
         register(EventAccessOperation::new);
@@ -77,6 +85,7 @@ public class Operations {
         register(IfElseOperation::new);
         register(WhileOperation::new);
         register(RepeatOperation::new);
+        register(ForEachOperation::new);
         register(LoadOperation::new);
 
         // World
@@ -84,6 +93,7 @@ public class Operations {
         register(SendMessageOperation::new);
         register(AddVelocityOperation::new);
         register(SetVelocityOperation::new);
+        register(EntityPositionOperation::new);
         register(TeleportOperation::new);
         register(DamageOperation::new);
         register(SetBlockOperation::new);
@@ -93,5 +103,6 @@ public class Operations {
         register(RegisterCommandOperation::new);
         register(RegisterArgumentOperation::new);
         register(ArgumentAccessOperation::new);
+        register(CommandPlayerOperation::new);
     }
 }

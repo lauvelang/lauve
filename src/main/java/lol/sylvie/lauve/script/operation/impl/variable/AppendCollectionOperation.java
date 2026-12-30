@@ -5,17 +5,17 @@ import lol.sylvie.lauve.script.runtime.interpreter.Context;
 import lol.sylvie.lauve.script.runtime.script.Argument;
 import lol.sylvie.lauve.script.runtime.script.Node;
 
-import java.util.List;
+import java.util.Collection;
 import java.util.Map;
 
-public class AppendListOperation extends Operation {
-    public AppendListOperation() {
+public class AppendCollectionOperation extends Operation {
+    public AppendCollectionOperation() {
         super("append_list");
     }
 
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
-        List<Object> list = list(context, args, "list");
+        Collection<Object> list = collection(context, args, "list");
         if (list == null) return null;
 
         Object object = object(context, args, "value");

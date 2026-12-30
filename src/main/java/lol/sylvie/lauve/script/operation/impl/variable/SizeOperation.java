@@ -17,7 +17,6 @@ public class SizeOperation extends Operation {
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
         Object object = object(context, args, "object");
-
         if ((object instanceof Collection<?> collection)) return collection.size();
 
         String string = TypeCoercion.toString(object);

@@ -13,58 +13,71 @@ public class WorldGroup extends BlockGroup {
         super("world", Palette.MOCHA.blue().components());
     }
 
-    @Override
-    public void init() {
-        define(Definition.builder(id("list_players"))
-                .shape(NodeShape.INPUT)
-                .label("players")
-                .build());
+    private void initWorld() {
+        startCategory("world");
 
-        define(Definition.builder(id("send_message"))
-                .label("send")
-                .input("message", InputPart.Controller.STRING)
+        define(Definition.builder(id("setblock"))
+                .label("setblock")
+                .input("position", InputPart.Controller.ANY)
                 .label("to")
-                .input("player", InputPart.Controller.ANY)
-                .build());
+                .input("block", InputPart.Controller.STRING, "ice"));
+
+        define(Definition.builder(id("set_dimension"))
+                .label("set_dimension")
+                .option("dimension", List.of("overworld", "the_nether", "the_end"))); // TODO: make datagen
+    }
+
+    private void initEntity() {
+        startCategory("entity");
 
         define(Definition.builder(id("teleport"))
                 .label("teleport")
                 .input("entity", InputPart.Controller.ANY)
                 .label("to")
-                .xyz()
-                .build());
+                .input("position", InputPart.Controller.ANY));
 
-        define(Definition.builder(id("add_velocity"))
-                .label("push")
-                .input("entity", InputPart.Controller.ANY)
-                .label("by")
-                .xyz()
-                .build());
+        define(Definition.builder(id("damage"))
+                        .label("damage")
+                        .input("entity", InputPart.Controller.ANY)
+                        .label("by")
+                        .input("amount", InputPart.Controller.NUMBER));
 
         define(Definition.builder(id("set_velocity"))
                 .label("set")
                 .input("entity", InputPart.Controller.ANY)
                 .label("to")
-                .xyz()
-                .build());
+                .input("velocity", InputPart.Controller.ANY));
 
-        define(Definition.builder(id("damage"))
-                .label("damage")
+        define(Definition.builder(id("add_velocity"))
+                .label("push")
                 .input("entity", InputPart.Controller.ANY)
                 .label("by")
-                .input("amount", InputPart.Controller.NUMBER)
-                .build());
+                .input("velocity", InputPart.Controller.ANY));
 
-        define(Definition.builder(id("setblock"))
-                .label("setblock")
-                .xyz()
+        define(Definition.builder(id("entity_position"))
+                .shape(NodeShape.INPUT)
+                .label("position")
+                .input("entity", InputPart.Controller.ANY));
+    }
+
+    private void initPlayer() {
+        startCategory("player");
+
+        define(Definition.builder(id("list_players"))
+                .shape(NodeShape.INPUT)
+                .label("players"));
+
+        define(Definition.builder(id("send_message"))
+                .label("send")
+                .input("message", InputPart.Controller.STRING)
                 .label("to")
-                .input("block", InputPart.Controller.STRING, "ice")
-                .build());
+                .input("player", InputPart.Controller.ANY));
+    }
 
-        define(Definition.builder(id("set_dimension"))
-                .label("set_dimension")
-                .option("dimension", List.of("overworld", "the_nether", "the_end")) // TODO: make datagen
-                .build());
+    @Override
+    public void init() {
+        initWorld();
+        initEntity();
+        initPlayer();
     }
 }

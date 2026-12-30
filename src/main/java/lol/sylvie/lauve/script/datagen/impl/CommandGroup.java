@@ -19,20 +19,21 @@ public class CommandGroup extends BlockGroup {
         define(Definition.builder(id("register"))
                 .label("register")
                 .input("name", InputPart.Controller.STRING)
-                .substacks(2)
-                .build());
+                .substacks(2));
 
         List<String> types = RuntimeCommands.ARGUMENT_TYPES.keySet().stream().toList();
         define(Definition.builder(id("argument"))
                 .label("with_arg")
                 .input("name", InputPart.Controller.STRING)
-                .option("type", types)
-                .build());
+                .option("type", types));
 
         define(Definition.builder(id("accessor"))
                 .shape(NodeShape.INPUT)
                 .label("argument")
-                .input("name", InputPart.Controller.STRING)
-                .build());
+                .input("name", InputPart.Controller.STRING));
+
+        define(Definition.builder(id("player"))
+                .shape(NodeShape.INPUT)
+                .label("player"));
     }
 }

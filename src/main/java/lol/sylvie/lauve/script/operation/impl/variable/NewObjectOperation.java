@@ -7,13 +7,15 @@ import lol.sylvie.lauve.script.runtime.script.Node;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.function.Supplier;
 
 public class NewObjectOperation extends Operation {
     public static Map<String, Supplier<Object>> HANDLERS = Map.of(
             "list", ArrayList::new,
-            "map", HashMap::new
+            "map", HashMap::new,
+            "set", HashSet::new
     );
 
     public NewObjectOperation() {

@@ -11,6 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.commands.SetBlockCommand;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Map;
 import java.util.Optional;
@@ -26,11 +27,10 @@ public class SetBlockOperation extends Operation {
         Optional<Holder.Reference<Block>> blockReference = BuiltInRegistries.BLOCK.get(blockId);
         Block block = blockReference.map(Holder.Reference::value).orElse(Blocks.STONE);
 
-        int x = integer(context, args, "x");
-        int y = integer(context, args, "y");
-        int z = integer(context, args, "z");
+        Vec3 position = vec3(context, args, "position");
+        BlockPos blockPos = BlockPos.containing(position);
 
-        context.getLevel().setBlock(new BlockPos(x, y, z), block.defaultBlockState(), 2 | 256);
+        context.getLevel().setBlock(blockPos, block.defaultBlockState(), 2 | 256);
         return null;
     }
 }

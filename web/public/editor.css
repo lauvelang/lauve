@@ -2,7 +2,9 @@
     --font-family: "Monocraft";
 
     --dark: #11111b;
+    --base: #1e1e2e;
     --light: #cdd6f4;
+    --accent: #fab387;
 }
 
 html, body {
@@ -31,7 +33,38 @@ canvas {
     -webkit-font-smoothing: none;
 }
 
-.throbber {
+h1, h2 {
+    margin: 0;
+    font-weight: normal;
+}
+
+h1 {
+    color: var(--accent);
+}
+
+button {
+    font-family: var(--font-family);
+    background-color: var(--base);
+    color: var(--light);
+    font-size: 20px;
+
+    padding: 4px 8px;
+    border: none;
+
+    cursor: pointer;
+}
+
+a {
+    color: var(--accent);
+}
+
+code {
+    margin: 16px 0;
+    text-indent: 2em hanging;
+    font-size: 16px;
+}
+
+.overlay {
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -45,10 +78,26 @@ canvas {
     align-items: center;
 
     background: var(--dark);
+    color: var(--light);
+    flex-direction: column;
     opacity: 100%;
 
-    transition: opacity 1s;
     pointer-events: none;
+}
+
+.error {
+    gap: 4px;
+    opacity: 0;
+}
+
+.error .actions {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.throbber {
+    transition: opacity 1s;
 }
 
 @keyframes spin {

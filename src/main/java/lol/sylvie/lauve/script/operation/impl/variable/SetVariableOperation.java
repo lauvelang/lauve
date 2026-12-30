@@ -12,9 +12,9 @@ import lol.sylvie.lauve.script.types.TypeCoercion;
 import java.lang.reflect.Field;
 import java.util.Map;
 
-public class SetOperation extends Operation {
+public class SetVariableOperation extends Operation {
     private final boolean global;
-    public SetOperation(String name, boolean global) {
+    public SetVariableOperation(String name, boolean global) {
         super(name);
         this.global = global;
     }

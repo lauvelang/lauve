@@ -27,8 +27,7 @@ public class EventGroup extends BlockGroup {
         define(Definition.builder(ACCESSOR)
                 .shape(NodeShape.INPUT)
                 .label("event")
-                .input("variable", InputPart.Controller.STRING, "variable")
-                .build());
+                .input("variable", InputPart.Controller.STRING, "variable"));
 
         // Specific event blocks
         LauveEvents.EVENTS.forEach((id, clazz) -> {
@@ -39,7 +38,7 @@ public class EventGroup extends BlockGroup {
                     .label("name");
 
             String parent = Reflection.getParentPackage(clazz);
-            builder.category(parent);
+            startCategory(parent);
 
             for (Field field : clazz.getDeclaredFields()) {
                 if (field.isAnnotationPresent(UserUnfriendly.class)) continue;
@@ -48,7 +47,7 @@ public class EventGroup extends BlockGroup {
                 builder.template("template_" + name, ACCESSOR, Map.of("variable", name));
             }
 
-            define(builder.build());
+            define(builder);
         });
     }
 }

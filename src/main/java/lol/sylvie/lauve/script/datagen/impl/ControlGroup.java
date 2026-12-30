@@ -21,31 +21,41 @@ public class ControlGroup extends BlockGroup {
         define(Definition.builder(id)
                 .substacks(1)
                 .label("control")
-                .input("condition", InputPart.Controller.BOOLEAN, "true")
-                .build());
+                .input("condition", InputPart.Controller.BOOLEAN, "true"));
     }
 
     @Override
     public void init() {
+        // Entrypoint
+        define(Definition.builder(id("load"))
+                .shape(NodeShape.START)
+                .label("label"));
+
+        // Conditionals
+        startCategory("conditionals");
+
         defineConditional(id("if"));
         define(Definition.builder(id("ifelse"))
                 .substacks(2)
                 .label("if")
                 .input("condition", InputPart.Controller.BOOLEAN, "true")
-                .label("else", 1)
-                .build());
+                .label("else", 1));
+
+        // Loops
+        startCategory("loops");
 
         defineConditional(id("while"));
 
         define(Definition.builder(id("repeat"))
                 .substacks(1)
                 .label("repeat")
-                .input("i", InputPart.Controller.NUMBER, "10")
-                .build());
+                .input("i", InputPart.Controller.NUMBER, "10"));
 
-        define(Definition.builder(id("load"))
-                .shape(NodeShape.START)
-                .label("label")
-                .build());
+        define(Definition.builder(id("for_each"))
+                .substacks(1)
+                .label("for")
+                .input("key", InputPart.Controller.STRING)
+                .label("in")
+                .input("collection", InputPart.Controller.ANY));
     }
 }

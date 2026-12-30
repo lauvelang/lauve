@@ -12,6 +12,7 @@ public class DivideOperation extends Operation {
         super("divide");
     }
 
+    // TODO: maybe vec3 support?
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
         double first = number(context, args, "first");

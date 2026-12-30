@@ -7,6 +7,7 @@ import {lookupForGroup, lookupForNode, lookupForOption, lookupGroupName} from ".
 import {Id, pointInBounds, Rectangle} from "../utils";
 import {draggingNode, initEditor, isDraggingNode, tickEditor} from "../editor/editor";
 import {relightColor, intArrayToString} from "./color";
+import {showError} from "./error";
 
 let flavor = flavors.mocha.colors;
 
@@ -143,8 +144,9 @@ export let innerHookStack = -1;
 function compareHookPoint(x: number, y: number, node: Node, stack: number = -1, fieldName: string | null = null) {
     if (!draggingNode || node === draggingNode || draggingNode.definition.shape === "start" || node.template || xInToolbox(x + script.camera[0])) return;
 
+    let isHookedInput = node.definition.shape === "input";
     let isDraggedInput = draggingNode.definition.shape === "input";
-    if (!isDraggedInput && fieldName) return;
+    if ((!isDraggedInput && fieldName) || (isHookedInput && !fieldName)) return;
 
     let [nx, ny] = isDraggedInput ?
         [workMouseX, workMouseY] :
@@ -599,6 +601,7 @@ function drawToolbox() {
 }
 
 export function selectToolboxGroup() {
+    toolboxScrollY = 0;
     selectedToolboxGroup = hoveredToolboxGroup == selectedToolboxGroup ? null : hoveredToolboxGroup;
 }
 
@@ -690,9 +693,15 @@ function draw() {
     }
 
     updateBackground()
+}
 
-    // Queue next frame
-    requestAnimationFrame(draw);
+function drawOrExit() {
+    try {
+        draw()
+        requestAnimationFrame(drawOrExit)
+    } catch (e) {
+        showError(e)
+    }
 }
 
 export function initRenderer() {
@@ -716,5 +725,5 @@ export function initRenderer() {
     initToolbox()
 
     // Start draw loop
-    requestAnimationFrame(draw);
+    requestAnimationFrame(drawOrExit);
 }

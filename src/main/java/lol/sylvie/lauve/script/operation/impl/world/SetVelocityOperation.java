@@ -17,7 +17,7 @@ public class SetVelocityOperation extends Operation {
 
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
-        Vec3 vec = xyz(context, args);
+        Vec3 vec = vec3(context, args, "velocity");
         forEachOfMultiple(context, args, "entity", Entity.class, entity -> {
             entity.setDeltaMovement(vec);
             entity.syncVelocity = true;

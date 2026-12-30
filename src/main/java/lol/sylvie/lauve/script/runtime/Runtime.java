@@ -14,6 +14,7 @@ import java.util.stream.Stream;
 
 public class Runtime {
     private static final HashMap<String, Object> globals = new HashMap<>();
+    @Getter
     private static final HashSet<Script> scripts = new HashSet<>();
     private static Path searchDirectory = Path.of("./lauve");
 

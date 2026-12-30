@@ -3,13 +3,9 @@ package lol.sylvie.lauve.script.datagen;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import lol.sylvie.lauve.script.datagen.definition.Definition;
-import lol.sylvie.lauve.util.Constants;
 import lol.sylvie.lauve.util.Id;
+import lombok.Setter;
 
-import java.awt.*;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.HashMap;
 
 public abstract class BlockGroup {
@@ -20,21 +16,33 @@ public abstract class BlockGroup {
 
     protected BlockGroup(String namespace, int[] color) {
         this.namespace = namespace;
+        this.workingCategory = namespace;
         this.color = color;
     }
 
-    protected void define(Definition definition) {
+    private void define(Definition definition) {
         this.definitions.put(definition.getDescribes(), definition);
     }
 
-    protected int index = 0;
+    protected int workingIndex = 0;
     protected void resetOrder() {
-        index = 0;
+        workingIndex = 0;
     }
 
-    protected void defineInOrder(Definition.DefinitionBuilder builder) {
-        define(builder.placement(index).build());
-        index++;
+    @Setter
+    protected String workingCategory;
+
+    protected void startCategory(String key) {
+        resetOrder();
+        setWorkingCategory(key);
+    }
+
+    protected void define(Definition.DefinitionBuilder builder) {
+        builder.placement(workingIndex);
+        builder.category(workingCategory);
+
+        define(builder.build());
+        workingIndex++;
     }
 
     protected Id id(String path) {

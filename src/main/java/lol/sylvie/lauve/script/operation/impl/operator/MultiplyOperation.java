@@ -5,6 +5,7 @@ import lol.sylvie.lauve.script.runtime.interpreter.Context;
 import lol.sylvie.lauve.script.runtime.script.Argument;
 import lol.sylvie.lauve.script.runtime.script.Node;
 import lol.sylvie.lauve.script.types.TypeCoercion;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Map;
 
@@ -24,6 +25,9 @@ public class MultiplyOperation extends Operation {
          if (isFirstNumber && isSecondNumber) {
              return TypeCoercion.toNumber(first) * TypeCoercion.toNumber(second);
         } else if (isFirstNumber || isSecondNumber) {
+             if (first instanceof Vec3 firstVec)
+                 return firstVec.scale(TypeCoercion.toNumber(second));
+
              int repeat = (int) TypeCoercion.toNumber(isFirstNumber ? first : second);
              return TypeCoercion.toString(isFirstNumber ? second : first).repeat(repeat);
          }

@@ -9,10 +9,10 @@ import lombok.Getter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -80,6 +80,12 @@ public abstract class Operation extends IdentifiedObject {
         return xyz(context, args, null);
     }
 
+    protected static Vec3 vec3(Context context, Map<String, Argument> args, String key) {
+        Object object = object(context, args, key);
+        if (object instanceof Vec3 vec3) return vec3;
+        return Vec3.ZERO;
+    }
+
     protected static Integer integer(Context context, Map<String, Argument> args, String key) {
         return number(context, args, key).intValue();
     }
@@ -88,18 +94,19 @@ public abstract class Operation extends IdentifiedObject {
         return TypeCoercion.toBool(object(context, args, key));
     }
 
-    protected static List<Object> list(Context context, Map<String, Argument> args, String key) {
-        return objectOfType(context, args, key, List.class);
+    protected static Collection<Object> collection(Context context, Map<String, Argument> args, String key) {
+        return objectOfType(context, args, key, Collection.class);
     }
 
+
     @SuppressWarnings("unchecked")
-    protected static <T> List<T> listOfOneOrMore(Context context, Map<String, Argument> args, String key, Class<T> targetClass) {
+    protected static <T> Collection<T> oneOrMore(Context context, Map<String, Argument> args, String key, Class<T> targetClass) {
         Object object = object(context, args, key);
         if (targetClass.isAssignableFrom(object.getClass()))
             return List.of((T) object);
 
-        if (object instanceof List<?> list)
-            return list.stream()
+        if (object instanceof Collection<?> collection)
+            return collection.stream()
                     .filter(o -> o != null && targetClass.isAssignableFrom(o.getClass()))
                     .map(targetClass::cast)
                     .toList();
@@ -108,9 +115,18 @@ public abstract class Operation extends IdentifiedObject {
     }
 
     protected static <T> void forEachOfMultiple(Context context, Map<String, Argument> args, String key, Class<T> targetClass, Consumer<T> action) {
-        listOfOneOrMore(context, args, key, targetClass).forEach(action);
+        oneOrMore(context, args, key, targetClass).forEach(action);
     }
 
+    protected static List<Object> list(Context context, Map<String, Argument> args, String key) {
+        Collection<Object> collection = collection(context, args, key);
+        if (collection == null) return null;
+
+        if (collection instanceof List<Object> list)
+            return list;
+
+        return List.copyOf(collection);
+    }
 
     protected static Entity entity(Context context, Map<String, Argument> args, String key) {
         return objectOfType(context, args, key, Entity.class);
@@ -120,8 +136,8 @@ public abstract class Operation extends IdentifiedObject {
         return objectOfType(context, args, key, ServerPlayer.class);
     }
 
-    protected static List<ServerPlayer> players(Context context, Map<String, Argument> args, String key) {
-        return listOfOneOrMore(context, args, key, ServerPlayer.class);
+    protected static Collection<ServerPlayer> players(Context context, Map<String, Argument> args, String key) {
+        return oneOrMore(context, args, key, ServerPlayer.class);
     }
 
     protected static Identifier identifier(Context context, Map<String, Argument> args, String key) {

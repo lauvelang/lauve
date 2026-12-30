@@ -5,10 +5,9 @@ import lol.sylvie.lauve.script.runtime.interpreter.Context;
 import lol.sylvie.lauve.script.runtime.script.Argument;
 import lol.sylvie.lauve.script.runtime.script.Node;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -19,7 +18,7 @@ public class DamageOperation extends Operation {
 
     @Override
     public Object operate(Context context, Node node, Map<String, Argument> args) {
-        List<LivingEntity> entities = listOfOneOrMore(context, args, "entity", LivingEntity.class);
+        Collection<LivingEntity> entities = oneOrMore(context, args, "entity", LivingEntity.class);
         double damage = number(context, args, "amount");
 
         if (damage > 0) {

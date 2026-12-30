@@ -64,9 +64,8 @@ export class Rectangle {
     }
 }
 
-export function saveObject(obj: any, filename: string, event: Event, pretty: boolean = false) {
-    const content = JSON.stringify(obj, null, pretty ? 4 : 0);
-    const file = new Blob([content], {type: 'text/plain'});
+export function saveString(string: string, filename: string, event: Event) {
+    const file = new Blob([string], {type: 'text/plain'});
 
     const button = document.createElement("a");
     button.setAttribute("href", window.URL.createObjectURL(file));
@@ -74,4 +73,19 @@ export function saveObject(obj: any, filename: string, event: Event, pretty: boo
     button.click();
 
     event.preventDefault();
+}
+
+export function saveObject(obj: any, filename: string, event: Event, pretty: boolean = false) {
+    const content = JSON.stringify(obj, null, pretty ? 4 : 0);
+    saveString(content, filename, event)
+}
+
+export function showOverlay(element: HTMLElement) {
+    element.style.opacity = "100%";
+    element.style.pointerEvents = "auto";
+}
+
+export function hideOverlay(element: HTMLElement) {
+    element.style.opacity = "0%";
+    element.style.pointerEvents = "none";
 }
